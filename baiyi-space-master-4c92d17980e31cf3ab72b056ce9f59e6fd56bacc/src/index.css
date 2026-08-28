@@ -1,0 +1,228 @@
+/* ==========================================================================
+   百一SPACE · 全局设计规范（白色主题 · 象牙白 + 深金）
+   ========================================================================== */
+
+/* --- 设计 Tokens ------------------------------------------------------ */
+:root {
+  /* 品牌色 · 金（白底下调深十一度，庄重克制） */
+  --brand-gold: #b08533;
+  --brand-gold-deep: #8f6a24;
+  --brand-gold-light: #d4a853;
+  --brand-gold-soft: rgba(176, 133, 51, 0.12);
+  --brand-gold-veil: rgba(176, 133, 51, 0.06);
+  --brand-gold-line: linear-gradient(
+    90deg,
+    rgba(176, 133, 51, 0) 0%,
+    rgba(212, 168, 83, 0.7) 45%,
+    rgba(176, 133, 51, 0.7) 55%,
+    rgba(176, 133, 51, 0) 100%
+  );
+
+  /* 象牙白底色 */
+  --bg-deep: #faf7f0;
+  --bg-surface: #ffffff;
+  --bg-elevated: #fdfaf3;
+  --bg-veil: rgba(255, 255, 255, 0.78);
+
+  /* 数字/技术色（深调，白底下更清晰） */
+  --cyan: #1f88a3;
+  --cyan-soft: rgba(31, 136, 163, 0.1);
+
+  /* 身份色（会员紫，白底降饱和） */
+  --purple: #5a3fd9;
+  --purple-soft: rgba(90, 63, 217, 0.1);
+
+  /* 成长色（深绿） */
+  --green: #1a9a72;
+  --green-soft: rgba(26, 154, 114, 0.1);
+
+  /* 文本（深墨调） */
+  --text-primary: #14172b;
+  --text-secondary: rgba(20, 23, 43, 0.66);
+  --text-tertiary: rgba(20, 23, 43, 0.44);
+  --text-quaternary: rgba(20, 23, 43, 0.28);
+
+  /* 描边 */
+  --stroke-hair: rgba(20, 23, 43, 0.06);
+  --stroke-line: rgba(20, 23, 43, 0.12);
+  --stroke-gold-hair: rgba(176, 133, 51, 0.18);
+
+  /* 圆角 */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  /* 间距 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* 阴影（白底克制柔阴影） */
+  --shadow-card: 0 20px 44px -22px rgba(90, 78, 40, 0.22),
+    0 4px 12px -6px rgba(20, 23, 43, 0.06);
+  --shadow-card-hover: 0 24px 52px -18px rgba(176, 133, 51, 0.28),
+    0 6px 16px -4px rgba(20, 23, 43, 0.08);
+  --shadow-gold: 0 12px 28px -12px rgba(176, 133, 51, 0.4);
+
+  color-scheme: light;
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* --- 全局 reset ------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 数字等宽 */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  letter-spacing: -0.01em;
+}
+
+/* --- 静谧金晕底纹（替代星空） -------------------------------------------- */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 80% 55% at 50% 0%,
+      rgba(212, 168, 83, 0.14) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 45% at 90% 30%,
+      rgba(31, 136, 163, 0.06) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 70% 50% at 10% 90%,
+      rgba(176, 133, 51, 0.08) 0%,
+      transparent 60%
+    );
+  overflow: hidden;
+}
+
+.starfield::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 22% 18%, rgba(176, 133, 51, 0.22), transparent),
+    radial-gradient(1px 1px at 47% 45%, rgba(176, 133, 51, 0.18), transparent),
+    radial-gradient(1px 1px at 78% 55%, rgba(176, 133, 51, 0.16), transparent),
+    radial-gradient(1px 1px at 88% 22%, rgba(176, 133, 51, 0.2), transparent),
+    radial-gradient(1px 1px at 8% 88%, rgba(176, 133, 51, 0.16), transparent);
+  animation: gold-breath 8s ease-in-out infinite alternate;
+}
+
+.starfield::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(20, 23, 43, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 23, 43, 0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 40%,
+    #000 0%,
+    transparent 80%
+  );
+  opacity: 0.6;
+}
+
+@keyframes gold-breath {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* --- 金线 · 装饰 ------------------------------------------------------ */
+.gold-hair {
+  height: 1px;
+  background: var(--brand-gold-line);
+  opacity: 0.9;
+}
+
+/* --- 尊重用户动效偏好 ------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --- 移动优先容器 ----------------------------------------------------- */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: 96px;
+}
+
+@media (min-width: 520px) {
+  .app-shell {
+    max-width: 520px;
+  }
+}

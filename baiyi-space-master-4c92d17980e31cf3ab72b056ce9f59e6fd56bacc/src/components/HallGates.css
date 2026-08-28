@@ -1,0 +1,342 @@
+.halls {
+  margin: 28px 20px 8px;
+}
+
+.halls__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.halls__title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.halls__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+
+.halls__sub {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  letter-spacing: 1px;
+}
+
+.halls__fork {
+  width: 96px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.halls__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- 单扇门 -------------------------------------------------------- */
+.hall {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  padding: 18px 20px;
+  min-height: 108px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #fdfaf3 100%
+  );
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  text-align: left;
+  isolation: isolate;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hall::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    145deg,
+    rgba(212, 168, 83, 0.5),
+    rgba(212, 168, 83, 0.1) 60%,
+    rgba(212, 168, 83, 0.4) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: opacity 0.3s ease-out;
+}
+
+.hall:active {
+  transform: scale(0.985);
+}
+
+/* 门内景 */
+.hall__scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hall__scene-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 240%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  filter: blur(30px);
+  opacity: 0.6;
+  transition: opacity 0.35s ease-out;
+}
+
+.hall--warm .hall__scene-glow {
+  background: radial-gradient(
+    circle at center,
+    rgba(212, 168, 83, 0.28) 0%,
+    rgba(90, 63, 217, 0.18) 40%,
+    transparent 65%
+  );
+}
+
+.hall--bright .hall__scene-glow {
+  background: radial-gradient(
+    circle at center,
+    rgba(212, 168, 83, 0.35) 0%,
+    rgba(176, 133, 51, 0.16) 40%,
+    transparent 65%
+  );
+}
+
+.hall--cold .hall__scene-glow {
+  background: radial-gradient(
+    circle at center,
+    rgba(31, 136, 163, 0.22) 0%,
+    rgba(212, 168, 83, 0.1) 45%,
+    transparent 70%
+  );
+  opacity: 0.45;
+}
+
+/* 薄雾（仅产业大厅） */
+.hall__mist {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(250, 247, 240, 0.05) 0%,
+    rgba(250, 247, 240, 0.55) 45%,
+    rgba(250, 247, 240, 0.78) 100%
+  );
+  backdrop-filter: blur(2px);
+  animation: mist-drift 8s ease-in-out infinite alternate;
+}
+
+@keyframes mist-drift {
+  from {
+    opacity: 0.7;
+    transform: translateX(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+}
+
+/* 门框 */
+.hall__frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 左右门扇（米金大理石感） */
+.hall__leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 250, 236, 0.82) 0%,
+    rgba(247, 238, 216, 0.9) 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(176, 133, 51, 0.14);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hall__leaf--left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 1px solid rgba(176, 133, 51, 0.45);
+}
+
+.hall__leaf--right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 1px solid rgba(176, 133, 51, 0.45);
+}
+
+/* 门缝金线 */
+.hall__seam {
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  left: 34%;
+  right: 34%;
+  border-left: 1px solid rgba(176, 133, 51, 0.55);
+  border-right: 1px solid rgba(176, 133, 51, 0.55);
+  box-shadow:
+    -6px 0 20px rgba(212, 168, 83, 0.22),
+    6px 0 20px rgba(212, 168, 83, 0.22);
+  opacity: 0.9;
+  transition: opacity 0.3s ease-out;
+}
+
+/* 产业大厅：门半开 */
+.hall--cold .hall__leaf--left {
+  transform: perspective(600px) rotateY(28deg) translateX(-8%);
+}
+.hall--cold .hall__leaf--right {
+  transform: perspective(600px) rotateY(-28deg) translateX(8%);
+}
+
+/* 悬停时门打开 */
+@media (hover: hover) {
+  .hall:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .hall:hover .hall__leaf--left {
+    transform: perspective(600px) rotateY(35deg) translateX(-12%);
+  }
+  .hall:hover .hall__leaf--right {
+    transform: perspective(600px) rotateY(-35deg) translateX(12%);
+  }
+  .hall:hover .hall__scene-glow {
+    opacity: 0.95;
+  }
+  .hall--cold:hover .hall__leaf--left {
+    transform: perspective(600px) rotateY(40deg) translateX(-16%);
+  }
+  .hall--cold:hover .hall__leaf--right {
+    transform: perspective(600px) rotateY(-40deg) translateX(16%);
+  }
+}
+
+/* 文字信息 */
+.hall__info {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.hall__info-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hall__name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+
+.hall--warm .hall__name {
+  color: #4b2e91;
+}
+.hall--bright .hall__name {
+  color: var(--brand-gold-deep);
+}
+.hall--cold .hall__name {
+  color: #0e5a72;
+}
+
+.hall__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  color: var(--cyan);
+  background: var(--cyan-soft);
+  box-shadow: inset 0 0 0 1px rgba(31, 136, 163, 0.35);
+  letter-spacing: 1px;
+}
+
+.hall__sub {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  letter-spacing: 1px;
+}
+
+.hall__preview {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* CTA */
+.hall__cta {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 168, 83, 0.16),
+    rgba(240, 212, 138, 0.08)
+  );
+  box-shadow: inset 0 0 0 1px rgba(176, 133, 51, 0.55);
+  color: var(--brand-gold-deep);
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition:
+    background 0.2s ease-out,
+    transform 0.2s ease-out;
+}
+
+.hall__cta:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(212, 168, 83, 0.28),
+    rgba(240, 212, 138, 0.14)
+  );
+}

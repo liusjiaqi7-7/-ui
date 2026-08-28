@@ -1,0 +1,130 @@
+.recent {
+  margin: 32px 20px 0;
+}
+
+.recent__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.recent__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+
+.recent__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.recent__list {
+  list-style: none;
+  padding: 4px 4px;
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 0 1px var(--stroke-hair);
+}
+
+.recent__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 14px;
+  border-bottom: 1px solid var(--stroke-hair);
+  position: relative;
+}
+
+.recent__item:last-child {
+  border-bottom: none;
+}
+
+.recent__dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: var(--text-quaternary);
+}
+
+.recent__dot--gold {
+  background: var(--brand-gold);
+  box-shadow: 0 0 8px rgba(176, 133, 51, 0.5);
+}
+.recent__dot--cyan {
+  background: var(--cyan);
+  box-shadow: 0 0 8px rgba(31, 136, 163, 0.45);
+}
+.recent__dot--green {
+  background: var(--green);
+  box-shadow: 0 0 8px rgba(26, 154, 114, 0.4);
+}
+
+.recent__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recent__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.recent__row--sub {
+  margin-top: 3px;
+}
+
+.recent__t {
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.recent__d {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.recent__time {
+  font-size: 10px;
+  color: var(--text-quaternary);
+  flex-shrink: 0;
+}
+
+.recent__amount {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0;
+}
+
+.recent__amount--gold {
+  color: var(--brand-gold-deep);
+}
+.recent__amount--cyan {
+  color: var(--cyan);
+}
+.recent__amount--green {
+  color: var(--green);
+}
+.recent__amount--neutral {
+  color: var(--text-secondary);
+}

@@ -1,0 +1,237 @@
+.rec {
+  margin: 32px 0 0;
+}
+
+.rec__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 20px 14px;
+}
+
+.rec__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+
+.rec__sub {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.5px;
+}
+
+.rec__row {
+  display: flex;
+  gap: 12px;
+  padding: 4px 20px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rec__row::-webkit-scrollbar {
+  display: none;
+}
+
+/* 数字身份证卡片 */
+.prod {
+  position: relative;
+  flex-shrink: 0;
+  width: 62%;
+  scroll-snap-align: start;
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.prod::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    155deg,
+    rgba(20, 23, 43, 0.06),
+    rgba(20, 23, 43, 0.02) 60%,
+    rgba(176, 133, 51, 0.25)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.prod__thumb {
+  position: relative;
+  height: 108px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+.prod__thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 30%,
+    rgba(255, 255, 255, 0.15),
+    transparent 70%
+  );
+}
+
+.prod__level {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+}
+.prod__level--cyan {
+  color: var(--cyan);
+  box-shadow: inset 0 0 0 1px rgba(31, 136, 163, 0.4);
+}
+.prod__level--green {
+  color: var(--green);
+  box-shadow: inset 0 0 0 1px rgba(26, 154, 114, 0.4);
+}
+.prod__level--gold {
+  color: var(--brand-gold-deep);
+  box-shadow: inset 0 0 0 1px rgba(176, 133, 51, 0.55);
+}
+
+.prod__seal {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  color: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 顶部等级线 */
+.prod__topline {
+  height: 2px;
+  position: relative;
+}
+
+.prod--gold .prod__topline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d4a853,
+    #b08533,
+    transparent
+  );
+  box-shadow: 0 0 10px rgba(176, 133, 51, 0.45);
+}
+.prod--green .prod__topline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--green),
+    transparent
+  );
+  box-shadow: 0 0 6px rgba(26, 154, 114, 0.3);
+}
+.prod--cyan .prod__topline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cyan),
+    transparent
+  );
+  box-shadow: 0 0 6px rgba(31, 136, 163, 0.25);
+}
+
+.prod__meta {
+  padding: 12px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prod__name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+.prod__vendor {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prod__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.prod__contribution {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prod__contribution-label {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.5px;
+}
+
+.prod__contribution-num {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--brand-gold-deep);
+}
+
+.prod__master {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--stroke-hair);
+}
+
+.prod__master-hint {
+  font-size: 10px;
+  color: var(--text-quaternary);
+}
+
+.prod__master-name {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-style: italic;
+  font-family: 'Kaiti SC', 'STKaiti', 'PingFang SC', serif;
+}

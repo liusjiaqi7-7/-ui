@@ -1,0 +1,20 @@
+.foot-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 40px 20px 20px;
+  color: var(--text-quaternary);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.foot-mark__line {
+  flex: 1;
+  height: 1px;
+  background: var(--brand-gold-line);
+  opacity: 0.4;
+}
+
+.foot-mark__text {
+  flex-shrink: 0;
+}
